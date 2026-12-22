@@ -22,7 +22,7 @@ jobs:
           git config user.name 'cat-in-a-box'
           git config user.email '46809884+cat-in-a-box@users.noreply.github.com'
           git checkout --orphan numbers
-          git rm -rq --cached .
+          git rm -rfq --cached .
           git add -f images/numbers-dark.svg images/numbers-light.svg
           git commit -m 'Update numbers'
           git push --force origin numbers
