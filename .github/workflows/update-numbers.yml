@@ -1,0 +1,28 @@
+name: Update numbers
+
+on:
+  schedule:
+    - cron: '23 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: node .github/update-numbers.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      # The pictures live on a branch of their own, as one commit that is replaced every day.
+      - name: Publish the pictures
+        run: |
+          git config user.name 'cat-in-a-box'
+          git config user.email '46809884+cat-in-a-box@users.noreply.github.com'
+          git checkout --orphan numbers
+          git rm -rq --cached .
+          git add -f images/numbers-dark.svg images/numbers-light.svg
+          git commit -m 'Update numbers'
+          git push --force origin numbers
