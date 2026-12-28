@@ -29,7 +29,7 @@ const downloads = storeDownloads + zipDownloads;
 
 const numbers = {
   version: latest.tag_name.replace(/^v/, ''),
-  released: new Date(latest.published_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }),
+  released: new Date(latest.published_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }),
   downloads: downloads.toLocaleString('en-US'),
   stars: stars.toLocaleString('en-US'),
 };
