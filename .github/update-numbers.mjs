@@ -16,7 +16,16 @@ for (let page = 1; ; page++) {
 }
 const latest = await get('/releases/latest');
 const { stargazers_count: stars } = await get('');
-const downloads = releases.flatMap(release => release.assets).reduce((sum, asset) => sum + asset.download_count, 0);
+// Only the zips: Decky itself fetches plugin-dependencies.tar.gz on every install.
+const zipDownloads = releases.flatMap(release => release.assets).filter(asset => asset.name.endsWith('.zip')).reduce((sum, asset) => sum + asset.download_count, 0);
+
+// The Decky store serves the plugin from its own server and counts installs and updates separately.
+const store = await fetch('https://plugins.deckbrew.xyz/plugins');
+if (!store.ok) throw new Error(`Decky store: ${store.status}`);
+const plugin = (await store.json()).find(plugin => plugin.name === 'Decky Translator');
+const storeDownloads = plugin?.downloads + plugin?.updates;
+if (!storeDownloads) throw new Error('Decky store: no numbers for Decky Translator');
+const downloads = storeDownloads + zipDownloads;
 
 const numbers = {
   version: latest.tag_name.replace(/^v/, ''),
